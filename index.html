@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Номенклатура</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map"></div>
+
+<aside id="panel">
+  <h1>Номенклатура</h1>
+  <select id="lists"></select>
+  <textarea id="input" rows="7" placeholder="Вставь список: по объекту на строку.&#10;Строка с двоеточием на конце — заголовок группы.&#10;После « — » можно написать подсказку."></textarea>
+  <div class="row">
+    <button id="build" class="primary">Показать на карте</button>
+    <button id="del" title="Удалить этот список">Удалить</button>
+  </div>
+  <div id="status"></div>
+  <div class="row modes">
+    <button data-mode="all">Обзор</button>
+    <button data-mode="show">Показ</button>
+    <button data-mode="what">Что это?</button>
+    <button data-mode="where">Где это?</button>
+  </div>
+  <label><input type="checkbox" id="labels" checked> Подписи в обзоре</label>
+  <label>Карта
+    <select id="layer"></select>
+  </label>
+  <ol id="items"></ol>
+  <p class="keys">F — на весь экран, H — спрятать панель, стрелки — дальше и назад, пробел — ответ, 1 — знаю, 2 — не знаю</p>
+</aside>
+
+<button id="toggle" title="Панель (H)">
+  <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+</button>
+
+<div id="card" hidden>
+  <div id="counter"></div>
+  <div id="title"></div>
+  <div id="hint"></div>
+  <div class="row">
+    <button id="prev">Назад</button>
+    <button id="reveal">Ответ</button>
+    <button id="yes">Знаю</button>
+    <button id="no">Не знаю</button>
+    <button id="next">Дальше</button>
+    <button id="auto">Авто</button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
