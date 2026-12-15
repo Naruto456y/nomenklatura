@@ -1,37 +1,65 @@
-:root{--bg:#0d1526;--line:#2b3d63;--text:#eaf1ff;--muted:#93a3c4;--accent:#35d0ff}
+:root{--bg:#0d1526;--panel:#111b31;--line:#2b3d63;--text:#eaf1ff;--muted:#93a3c4;--accent:#35d0ff;--good:#2fd07a;--bad:#ff4d6d}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;font-family:"Segoe UI",system-ui,sans-serif;color:var(--text);background:var(--bg)}
-#map{position:absolute;inset:0;background:#a9cfe8}
-button,select,textarea,input{font:inherit;color:var(--text);background:#14203a;border:1px solid var(--line)}
-button{padding:7px 12px;cursor:pointer}
+body{display:flex}
+button,select,textarea,input{font:inherit;color:var(--text);background:#17233f;border:1px solid var(--line)}
+button{padding:8px 14px;cursor:pointer}
 button:hover{border-color:var(--accent)}
 button.primary,button.active{background:var(--accent);border-color:var(--accent);color:#04121c;font-weight:600}
 input{accent-color:var(--accent)}
 [hidden]{display:none!important}
-#panel{position:absolute;z-index:1000;top:0;bottom:0;left:0;width:340px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--bg);border-right:2px solid var(--accent)}
-#panel h1{margin:0 0 0 46px;font-size:20px;line-height:36px}
+
+#panel{flex:0 0 320px;display:flex;flex-direction:column;gap:10px;padding:12px;min-height:0;background:var(--panel);border-right:2px solid var(--accent)}
+#panel h1{margin:0;font-size:22px;line-height:32px}
 #panel select,#panel textarea{width:100%;padding:6px}
-#panel textarea{resize:vertical;flex:0 0 auto}
+#panel textarea{resize:vertical;margin:6px 0}
+summary{cursor:pointer;color:var(--muted);font-size:14px}
 .row{display:flex;gap:6px;flex-wrap:wrap}
 .row button{flex:1}
-.modes button{padding:7px 4px;white-space:nowrap}
-#status{font-size:13px;color:var(--muted);min-height:18px}
-#items{margin:0;padding-left:32px;overflow:auto;flex:1;min-height:60px}
+.modes{display:grid;grid-template-columns:1fr 1fr}
+#progress{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;font-size:13px;color:var(--muted)}
+#progress .bar{grid-column:1/-1;height:8px;background:#17233f}
+#progress .bar i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+#progress button{padding:2px 8px;font-size:12px}
+#view{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.check{color:var(--muted)}
+#status{font-size:13px;color:var(--muted)}
+#status:empty{display:none}
+#items{margin:0;padding-left:34px;overflow:auto;flex:1;min-height:60px;font-size:15px}
 #items li{padding:2px 0;cursor:pointer}
 #items li:hover{color:var(--accent)}
-#items li.missing{color:#ff8a8a}
-#items .group{list-style:none;margin-left:-28px;color:var(--muted);font-size:13px;cursor:default;padding-top:8px}
+#items li.missing{color:var(--bad)}
+#items li.learned{color:var(--good)}
+#items li.started{color:#ffd35c}
+#items .group{list-style:none;margin-left:-30px;color:var(--muted);font-size:13px;cursor:default;padding-top:8px}
 .keys{margin:0;font-size:12px;color:var(--muted)}
-#toggle{position:absolute;z-index:1100;top:12px;left:12px;width:36px;height:36px;padding:6px}
+
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+#stage{position:relative;flex:1;min-height:0}
+#map{position:absolute;inset:0;background:var(--bg)}
+#toggle{position:absolute;z-index:1100;top:10px;left:10px;width:36px;height:36px;padding:6px;opacity:.85}
 #toggle svg{width:100%;height:100%;stroke:currentColor;stroke-width:2;fill:none}
 body.nopanel #panel{display:none}
-#card{position:absolute;z-index:900;left:calc(340px + (100% - 340px)/2);bottom:24px;transform:translateX(-50%);width:min(900px,calc(100% - 370px));padding:14px 20px;text-align:center;background:var(--bg);border:2px solid var(--accent);}
-body.nopanel #card{left:50%;width:min(1100px,94%)}
-#title{font-size:clamp(28px,3.4vw,62px);font-weight:700;line-height:1.15}
-#hint{font-size:clamp(15px,1.5vw,26px);color:var(--muted);margin:4px 0 10px}
+
+#card{padding:10px 20px 12px;text-align:center;background:var(--panel);border-bottom:2px solid var(--accent)}
 #counter{font-size:14px;color:var(--accent)}
-.pin{display:flex;align-items:center;justify-content:center;width:26px;height:26px;background:#d7263d;color:#fff;border:2px solid #fff;font:700 13px "Segoe UI",sans-serif;box-shadow:0 1px 6px rgba(0,0,0,.5)}
-.pin.big{position:relative;width:40px;height:40px;font-size:20px;background:#ff2d55}
-.pin.big::after{content:"";position:absolute;inset:-2px;border:3px solid #ff2d55;animation:pulse 1.2s 4 both}
-@keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(2.3);opacity:0}}
-.leaflet-tooltip.name{font:700 14px "Segoe UI",sans-serif;border-radius:0;padding:2px 6px}
+#title{font-size:clamp(24px,2.6vw,48px);font-weight:700;line-height:1.2}
+#title.good{color:var(--good)}
+#title.bad{color:var(--bad)}
+#hint{font-size:clamp(14px,1.2vw,22px);color:var(--muted);white-space:pre-line}
+#hint:empty,#options:empty{display:none}
+#options{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+#options button{font-size:clamp(15px,1.3vw,22px);padding:10px}
+#options button.good{background:var(--good);border-color:var(--good);color:#04160c}
+#options button.bad{background:var(--bad);border-color:var(--bad);color:#1c0408}
+#actions{justify-content:center;margin-top:8px}
+#actions button{flex:0 1 240px}
+
+.pin{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#d7263d;color:#fff;border:2px solid #fff;font:700 13px "Segoe UI",sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.45)}
+.pin.big{position:relative;width:38px;height:38px;font-size:18px;background:#ff2d55}
+.pin.good{background:#14a456}
+.ring{position:relative;width:46px;height:46px;border-radius:50%;border:4px solid #ff2d55;box-shadow:0 0 0 2px #fff,inset 0 0 0 2px #fff}
+.ring::after,.pin.big::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid #ff2d55;animation:pulse 1.2s 5 both}
+@keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(2.2);opacity:0}}
+.leaflet-tooltip.name{font:700 14px "Segoe UI",sans-serif;padding:2px 6px}
+.leaflet-container.aim{cursor:crosshair}

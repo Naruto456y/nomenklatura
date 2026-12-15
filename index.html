@@ -3,57 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Номенклатура</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="map"></div>
-
 <aside id="panel">
   <h1>Номенклатура</h1>
   <select id="lists"></select>
-  <textarea id="input" rows="7" placeholder="Вставь список: по объекту на строку.&#10;Строка с двоеточием на конце — заголовок группы.&#10;После « — » можно написать подсказку."></textarea>
-  <div class="row">
-    <button id="build" class="primary">Показать на карте</button>
-    <button id="del" title="Удалить этот список">Удалить</button>
-  </div>
-  <div id="status"></div>
+  <details>
+    <summary>Свой список</summary>
+    <textarea id="input" rows="8" placeholder="По объекту на строку.&#10;Строка с двоеточием на конце — заголовок группы.&#10;После « — » можно написать подсказку."></textarea>
+    <div class="row">
+      <button id="build">Показать на карте</button>
+      <button id="del" title="Удалить этот список">Удалить</button>
+    </div>
+  </details>
   <div class="row modes">
     <button data-mode="all">Обзор</button>
     <button data-mode="show">Показ</button>
-    <button data-mode="what">Что это?</button>
-    <button data-mode="where">Где это?</button>
+    <button data-mode="train">Тренировка</button>
+    <button data-mode="exam">Экзамен</button>
   </div>
-  <label><input type="checkbox" id="labels" checked> Подписи в обзоре</label>
-  <label>Карта
-    <select id="layer"></select>
-  </label>
+  <div id="progress" title="Сколько объектов выучено в тренировке">
+    <div class="bar"><i></i></div>
+    <span></span>
+    <button id="reset">Сбросить</button>
+  </div>
+  <div id="view">
+    <label>Карта
+      <select id="layer">
+        <option value="map">С подписями, как на уроке</option>
+        <option value="blank">Без подписей</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="labels"> Названия у номеров</label>
+  </div>
+  <div id="status"></div>
   <ol id="items"></ol>
-  <p class="keys">F — на весь экран, H — спрятать панель, стрелки — дальше и назад, пробел — ответ, 1 — знаю, 2 — не знаю</p>
+  <p class="keys">F — весь экран, H — панель, пробел — дальше, 1–4 — вариант ответа</p>
 </aside>
 
-<button id="toggle" title="Панель (H)">
-  <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-</button>
-
-<div id="card" hidden>
-  <div id="counter"></div>
-  <div id="title"></div>
-  <div id="hint"></div>
-  <div class="row">
-    <button id="prev">Назад</button>
-    <button id="reveal">Ответ</button>
-    <button id="yes">Знаю</button>
-    <button id="no">Не знаю</button>
-    <button id="next">Дальше</button>
-    <button id="auto">Авто</button>
+<main>
+  <header id="card" hidden>
+    <div id="counter"></div>
+    <div id="title"></div>
+    <div id="hint"></div>
+    <div id="options"></div>
+    <div class="row" id="actions">
+      <button id="prev">Назад</button>
+      <button id="next" class="primary">Дальше</button>
+      <button id="auto">Авто</button>
+      <button id="skip">Не знаю</button>
+      <button id="mistakes" class="primary">Тренировать ошибки</button>
+      <button id="again">Экзамен ещё раз</button>
+    </div>
+  </header>
+  <div id="stage">
+    <div id="map"></div>
+    <button id="toggle" title="Панель (H)">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
   </div>
-</div>
+</main>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="zones.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

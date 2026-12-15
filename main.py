@@ -8,7 +8,6 @@ import webbrowser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-import tiles
 import wall
 
 ROOT = Path(__file__).resolve().parent
@@ -18,27 +17,13 @@ PORT = 8790  # 8765, 8766 и 8917 занимает Кеша
 class Handler(SimpleHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
-    def do_GET(self):
-        match = tiles.PATH.match(self.path)
-        if not match or match[1] not in tiles.SOURCES:
-            return super().do_GET()
-        try:
-            data = tiles.get(match[1], *map(int, match.groups()[1:]))
-        except OSError:
-            return self.send_error(502)
-        self.send_response(200)
-        self.send_header("Content-Type", "image/png" if data[:4] == b"\x89PNG" else "image/gif" if data[:3] == b"GIF" else "image/jpeg")
-        self.send_header("Content-Length", str(len(data)))
-        self.cache = "public, max-age=2592000"
-        self.end_headers()
-        self.wfile.write(data)
-
     def log_message(self, *args):
         pass
 
     def end_headers(self):
-        self.send_header("Cache-Control", getattr(self, "cache", "no-cache"))
-        self.cache = "no-cache"
+        # плитки карт не меняются (в адресе есть версия), остальное всегда свежее
+        heavy = self.path.startswith("/maps/") and ".webp" in self.path
+        self.send_header("Cache-Control", "public, max-age=31536000, immutable" if heavy else "no-cache")
         super().end_headers()
 
 
@@ -84,7 +69,6 @@ def main():
         print(f"Карту с подписями подготовить не удалось: {error}")
     if not args.no_open:
         threading.Timer(0.5, webbrowser.open, (url,)).start()
-    threading.Thread(target=tiles.prewarm, daemon=True).start()
     print(f"Тренажёр: {url}  (остановить: Ctrl+C)")
     try:
         server.serve_forever()
